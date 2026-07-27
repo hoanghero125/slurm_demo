@@ -1,0 +1,6 @@
+#!/bin/bash
+# Bản thay thế tối giản cho `seff` khi cụm không cài sẵn. Dùng: setup/jobstats <jobid>
+JID="${1:?dùng: jobstats <jobid>}"
+sacct -j "$JID" --format=JobID%18,JobName%14,State%14,Elapsed,Timelimit,AllocCPUS,ReqMem,MaxRSS,AllocTRES%45
+echo
+echo "Hiệu suất RAM = MaxRSS / ReqMem. Lưu ý: KHÔNG đo được hiệu suất GPU."

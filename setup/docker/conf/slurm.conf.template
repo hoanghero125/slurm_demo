@@ -1,0 +1,44 @@
+# ================================================================
+# slurm.conf cho cụm demo trong Docker
+# __CPUS__ và __MEM__ do setup thay bằng giá trị thật (xem RUNBOOK bước 3.2)
+# ================================================================
+ClusterName=demo
+SlurmctldHost=slurmctld
+
+SlurmUser=slurm
+SlurmdSpoolDir=/var/spool/slurmd
+StateSaveLocation=/var/spool/slurmctld
+SlurmctldPidFile=/run/slurmctld.pid
+SlurmdPidFile=/run/slurmd.pid
+ReturnToService=2
+
+# Cần cho demo OOM (Màn 4b)
+ProctrackType=proctrack/cgroup
+TaskPlugin=task/cgroup,task/affinity
+
+# cons_tres + CR_Core_Memory => RAM là tài nguyên được lập lịch
+SelectType=select/cons_tres
+SelectTypeParameters=CR_Core_Memory
+
+SchedulerType=sched/backfill
+PriorityType=priority/multifactor
+
+# BẮT BUỘC cho Màn 6 (checkpoint + requeue)
+JobRequeue=1
+
+# GPU
+GresTypes=gpu
+
+# Accounting => sacct và seff hoạt động
+AccountingStorageType=accounting_storage/slurmdbd
+AccountingStorageHost=slurmdbd
+JobAcctGatherType=jobacct_gather/cgroup
+JobAcctGatherFrequency=10
+
+SlurmctldLogFile=/var/log/slurm/slurmctld.log
+SlurmdLogFile=/var/log/slurm/slurmd.log
+
+# --- Node & Partition ---
+NodeName=c[1-2] CPUs=__CPUS__ RealMemory=__MEM__ Gres=gpu:2 State=UNKNOWN
+PartitionName=debug Nodes=ALL Default=YES MaxTime=00:30:00 State=UP
+PartitionName=gpu   Nodes=ALL              MaxTime=02:00:00 State=UP

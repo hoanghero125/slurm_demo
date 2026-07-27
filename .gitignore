@@ -1,0 +1,23 @@
+# Output của job — sinh ra mỗi lần chạy demo
+logs/*
+!logs/.gitkeep
+results/*
+!results/.gitkeep
+
+# Báo cáo do setup/verify.sh sinh ra (phụ thuộc từng máy)
+READINESS.md
+setup/setup.log
+
+# slurm.conf được sinh từ template theo tài nguyên máy thật
+setup/docker/conf/slurm.conf
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
